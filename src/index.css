@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Epilogue:wght@400;500;700;900&family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-display: "Newsreader", serif;
+  --font-body: "Cormorant Garamond", serif;
+  --font-ui: "Montserrat", sans-serif;
+  --font-sans: "Montserrat", sans-serif;
+
+  --color-primary: #d44211;
+  --color-primary-light: #e86e42;
+  --color-background-light: #EBE6DA;
+  --color-background-dark: #141615;
+  --color-surface-dark: #1E2120;
+  --color-text-main: #EBE6DA;
+  --color-text-muted: #A8A6A1;
+  --color-border-subtle: #333333;
+  --color-border-muted: #54524F;
+  --color-accent: #9C4428;
+  --color-muted: #54524F;
+  
+  /* Aliases for specific pages */
+  --color-heritage-parchment: #EBE6DA;
+  --color-heritage-charcoal: #141615;
+  --color-heritage-slate: #1E2120;
+  --color-heritage-silver: #A8A6A1;
+  --color-heritage-iron: #54524F;
+  --color-heritage-accent: #9C4428;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    background-color: var(--color-background-dark);
+    color: var(--color-text-main);
+    font-family: var(--font-ui);
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw + 1rem, 8rem);
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw + 1rem, 5rem);
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2vw + 0.5rem, 3rem);
+  }
+  h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.masonry-grid {
+  column-count: 1;
+  column-gap: 2.5rem;
+}
+@media (min-width: 768px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+@media (min-width: 1280px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 3.5rem;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #141615; 
+}
+::-webkit-scrollbar-thumb {
+  background: #333; 
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d44211; 
+}
+
+.writing-vertical-lr {
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+}
+
+.hover-underline-animation {
+  display: inline-block;
+  position: relative;
+}
+
+.hover-underline-animation::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  background-color: #d44211;
+  transform-origin: bottom right;
+  transition: transform 0.4s ease-out;
+}
+
+.hover-underline-animation:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+.sepia-effect {
+  filter: sepia(0.4) contrast(1.1) brightness(0.9);
+  transition: filter 0.5s ease, transform 0.7s ease;
+}
+.sepia-effect:hover {
+  filter: sepia(0) contrast(1.0) brightness(1.0);
+  transform: scale(1.02);
+}
+
+.bespoke-input {
+  background-color: transparent;
+  border-width: 0 0 1px 0;
+  border-color: #54524F;
+  border-radius: 0;
+  padding: 1.5rem 0 0.5rem 0;
+  font-family: "Newsreader", serif;
+  font-size: 1.5rem; /* 24px */
+  line-height: 2rem;
+  color: #EBE6DA;
+  transition: border-color 0.3s ease;
+  width: 100%;
+}
+
+.bespoke-input:focus {
+  outline: none;
+  box-shadow: none;
+  border-color: #d44211;
+}
+
+.bespoke-input::placeholder {
+  color: transparent;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.input-label {
+  position: absolute;
+  top: 1.5rem;
+  left: 0;
+  font-family: "Newsreader", serif;
+  font-size: 1.5rem;
+  color: #A8A6A1;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.bespoke-input:focus ~ .input-label,
+.bespoke-input:not(:placeholder-shown) ~ .input-label {
+  top: -0.5rem;
+  font-size: 0.875rem;
+  color: #d44211;
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
